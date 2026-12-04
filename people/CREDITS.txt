@@ -1,0 +1,20 @@
+People in the street scene
+
+Universal Base Characters (Standard, free version) by Quaternius
+  https://quaternius.com/packs/universalbasecharacters.html
+  https://quaternius.itch.io/universal-base-characters
+  Used: Superhero_Male_FullBody, Superhero_Female_FullBody, and the "Rigged to Head Bone"
+  hairstyles Hair_SimpleParted, Hair_Buzzed, Hair_Long, Hair_Buns, Hair_Beard, Hair_BuzzedFemale.
+
+Universal Animation Library (Standard) by Quaternius
+  https://quaternius.itch.io/universal-animation-library
+  Used: Walk_Loop, Walk_Formal_Loop, Idle_Loop, Idle_Talking_Loop, Jog_Fwd_Loop, Sprint_Loop
+  (from UAL1_Standard.glb, the version without root motion).
+
+Licence (both packs, from their License.txt files):
+  CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+Changes made here: repacked to .glb, textures removed (clothes and skin are coloured in code),
+unused UV/colour sets dropped, animations trimmed to the clips above with rotation tracks
+(plus pelvis/root position) only. No attribution is required by CC0; it is given anyway.

@@ -1,0 +1,42 @@
+[
+ {
+  "file": "person_1.glb",
+  "sex": "m",
+  "name": "man_shirt"
+ },
+ {
+  "file": "person_2.glb",
+  "sex": "f",
+  "name": "woman_ponytail"
+ },
+ {
+  "file": "person_3.glb",
+  "sex": "m",
+  "name": "man_tee"
+ },
+ {
+  "file": "person_4.glb",
+  "sex": "f",
+  "name": "woman_older"
+ },
+ {
+  "file": "person_5.glb",
+  "sex": "m",
+  "name": "man_young"
+ },
+ {
+  "file": "person_6.glb",
+  "sex": "f",
+  "name": "woman_curls"
+ },
+ {
+  "file": "person_7.glb",
+  "sex": "m",
+  "name": "man_older"
+ },
+ {
+  "file": "person_8.glb",
+  "sex": "f",
+  "name": "woman_long"
+ }
+]

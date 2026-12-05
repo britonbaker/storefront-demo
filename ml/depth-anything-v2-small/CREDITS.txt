@@ -1,0 +1,9 @@
+Depth Anything V2 Small (ONNX, 4-bit weights with fp16, model_q4f16.onnx)
+
+From: https://huggingface.co/onnx-community/depth-anything-v2-small
+Base model: https://huggingface.co/depth-anything/Depth-Anything-V2-Small
+Paper: Yang et al., "Depth Anything V2", 2024
+Licence: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0), as stated on the model page.
+
+Files used unchanged: onnx/model_q4f16.onnx, config.json, preprocessor_config.json.
+Run in the browser with Transformers.js (@huggingface/transformers, Apache-2.0), loaded only when a photo is read.

@@ -5,10 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#17181a" />
     <title>Storefront</title>
-    <script type="module" crossorigin src="./assets/index-BZSjyfgf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-4ctLMwDs.css">
+    <style>
+      /* The boot screen: drawn before any script loads, so the wait has something to show. src/client/boot.ts
+         moves the steps along and fades it out once the first frame of the building is drawn. */
+      #boot { --ink: #ecebe7; --muted: #9a9a94; --accent: #6fc3a3; --line: #2c2e31;
+        position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px;
+        background: radial-gradient(circle at 50% 40%, #1d2a33 0, #17181a 62%);
+        color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; transition: opacity .4s ease; }
+      #boot[data-state="out"] { opacity: 0; pointer-events: none; }
+      #boot .card { display: grid; justify-items: center; gap: 18px; width: min(320px, 100%); }
+      #boot svg { width: 168px; height: 120px; overflow: visible; }
+      #boot svg .grid { stroke: #24343e; stroke-width: 1; }
+      #boot svg .draw { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+        stroke-dasharray: 420; stroke-dashoffset: 420; animation: boot-draw 2.6s ease-in-out infinite; }
+      #boot svg .draw.d2 { animation-delay: .35s; }
+      #boot svg .draw.d3 { animation-delay: .7s; }
+      @keyframes boot-draw { 0% { stroke-dashoffset: 420; } 55%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -420; } }
+      #boot h1 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: .02em; }
+      #boot #boot-step { margin: -10px 0 0; color: var(--muted); font-size: 13px; min-height: 18px; }
+      #boot ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: max-content; max-width: 100%; }
+      #boot li { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+      #boot li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--line); }
+      #boot li[data-state="now"] { color: var(--ink); }
+      #boot li[data-state="now"]::before { border-color: var(--accent); animation: boot-pulse 1s ease-in-out infinite alternate; }
+      #boot li[data-state="done"]::before { background: var(--accent); border-color: var(--accent); }
+      @keyframes boot-pulse { to { box-shadow: 0 0 0 4px #6fc3a333; } }
+      /* a transform-only animation runs on the compositor, so it keeps moving while the first frames compile shaders
+         and the page's own thread is busy (the drawing above stops for that second) */
+      #boot .bar { width: 200px; max-width: 100%; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; margin-top: -6px; }
+      #boot .bar i { display: block; width: 40%; height: 100%; border-radius: inherit; background: var(--accent); will-change: transform; animation: boot-bar 1.3s ease-in-out infinite; }
+      @keyframes boot-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { #boot svg .draw { animation: none; stroke-dashoffset: 0; } #boot li::before { animation: none !important; } #boot .bar i { animation: none; width: 100%; opacity: .5; } #boot { transition: none; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-su5s2gAM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CtWYgFkQ.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="boot" role="status" aria-live="polite">
+      <div class="card">
+        <svg viewBox="0 0 168 120" aria-hidden="true">
+          <path class="grid" d="M0 20H168M0 50H168M0 80H168M0 110H168M24 0V120M64 0V120M104 0V120M144 0V120" />
+          <path class="draw" d="M24 110V52L84 14l60 38v58Z" />
+          <path class="draw d2" d="M70 110V78h28v32" />
+          <path class="draw d3" d="M38 64h20v16H38zM110 64h20v16h-20z" />
+        </svg>
+        <h1>Storefront</h1>
+        <p id="boot-step">Loading the 3D engine…</p>
+        <div class="bar" aria-hidden="true"><i></i></div>
+        <ol>
+          <li data-state="now">Loading the 3D engine</li>
+          <li>Reading the building</li>
+          <li>Building the model</li>
+          <li>Lighting the scene</li>
+        </ol>
+      </div>
+    </div>
+    <div id="root"></div>
   </body>
 </html>
